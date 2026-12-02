@@ -1,11 +1,14 @@
 {
   "name": "wrapped",
   "displayName": "Wrapped",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A Wrapped-style recap of your AI coding, built on your own computer from your Claude Code and GitHub Copilot history.",
   "author": { "name": "cypher-30", "url": "https://github.com/cypher-30" },
   "homepage": "https://github.com/cypher-30/wrapped",
   "repository": "https://github.com/cypher-30/wrapped",
+  "documentationUrl": "https://github.com/cypher-30/wrapped#readme",
+  "supportUrl": "https://github.com/cypher-30/wrapped/issues",
+  "privacyPolicyUrl": "https://github.com/cypher-30/wrapped#privacy",
   "license": "MIT",
   "keywords": ["wrapped", "stats", "usage", "copilot", "year-in-review", "recap"]
 }

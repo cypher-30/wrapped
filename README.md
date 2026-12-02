@@ -18,8 +18,10 @@ claude plugin install wrapped@cypher-30
 Start a new Claude Code session, then type:
 
 ```
-/wrapped:wrapped
+/wrapped
 ```
+
+If another command is already called `/wrapped`, use the full name, `/wrapped:wrapped`.
 
 <details>
 <summary>Or clone it as a skill</summary>
@@ -43,11 +45,11 @@ Use one method, not both.
 
 | Type | To see |
 |---|---|
-| `/wrapped:wrapped` | This year |
-| `/wrapped:wrapped month` | The last 30 days |
-| `/wrapped:wrapped week` | The last 7 days |
-| `/wrapped:wrapped 2025` | One year |
-| `/wrapped:wrapped all` | Everything found |
+| `/wrapped` | This year |
+| `/wrapped month` | The last 30 days |
+| `/wrapped week` | The last 7 days |
+| `/wrapped 2025` | One year |
+| `/wrapped all` | Everything found |
 
 In the story, tap or use the arrow keys to move, hold to pause, and press `p` to stop it advancing.
 
@@ -92,6 +94,13 @@ Everything happens on your computer.
 - JetBrains chats do not record models or tokens.
 - VS Code history is found for the standard Stable and Insiders installs, not portable or Flatpak ones.
 - These tools can change their log formats at any time. If a file cannot be read it is skipped, and the story says so.
+
+## Help
+
+- **"Python was not found":** install Python 3.9 or newer, then open a new terminal.
+- **No share image:** install Chrome, Edge, Brave or Chromium and run it again. The story works without it.
+- **Numbers look too low:** check the "What was counted" slide near the end. It names the periods with missing logs.
+- **Anything else:** [open an issue](https://github.com/cypher-30/wrapped/issues). Issues are public, so do not attach your story or `ledger.json`. For a security problem, use [private reporting](https://github.com/cypher-30/wrapped/security/advisories/new).
 
 ## Update or remove
 
