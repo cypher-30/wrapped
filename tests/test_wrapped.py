@@ -145,9 +145,14 @@ class Wrapped(unittest.TestCase):
         self.assertFalse([n for n in names if n.startswith(("socket.", "subprocess.", "os.system", "os.exec", "os.posix_spawn", "urllib.", "http."))])
         tmp, led = os.path.realpath(tempfile.gettempdir()), str(self.h / ".claude" / "wrapped")
         home = os.path.realpath(self.h)
+        allowed = [os.path.join(home, *x.split("/")) for x in (
+            ".claude/history.jsonl", ".claude/projects", ".claude/stats-cache.json", ".claude/wrapped", ".copilot/session-state",
+            ".copilot/session-store.db", ".copilot/jb", "AppData/Roaming/Code/User/workspaceStorage")]
         for n, a in EVENTS:
             if n == "open" and isinstance(a[0], (str, bytes, os.PathLike)):
                 path = os.path.realpath(os.fsdecode(a[0]))
+                if path.startswith(home):  # every file opened in the home folder must be one the README lists
+                    self.assertTrue(any(path == x or path.startswith(x + os.sep) or path == x + "-wal" for x in allowed), path)
                 for secret in ("data.db", ".credentials.json", ".claude.json", "config.json"):
                     self.assertNotEqual(os.path.basename(path), secret)
                 if (a[2] or 0) & (os.O_WRONLY | os.O_RDWR | os.O_CREAT):  # writes: only the ledger and its own temp copy
