@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+# never commit anyone's results or saved history
+ledger*.json
+wrapped.html
+share-card.png
+AI Wrapped/
+out/
+demo-home/

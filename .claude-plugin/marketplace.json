@@ -1,0 +1,12 @@
+{
+  "name": "cypher-30",
+  "description": "Claude Code plugins by cypher-30",
+  "owner": { "name": "cypher-30", "url": "https://github.com/cypher-30" },
+  "plugins": [
+    {
+      "name": "wrapped",
+      "source": "./",
+      "description": "A Wrapped-style recap of your AI coding, built on your own computer from your Claude Code and GitHub Copilot history."
+    }
+  ]
+}

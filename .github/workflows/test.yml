@@ -1,0 +1,37 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Tests
+        run: |
+          PY=python3; [ "$RUNNER_OS" = Windows ] && PY=python
+          # On a Mac, use the Python 3.9 that Apple ships, the oldest version supported
+          [ "$RUNNER_OS" = macOS ] && PY=/usr/bin/python3
+          echo "PY=$PY" >> "$GITHUB_ENV"
+          "$PY" --version
+          "$PY" -I tests/test_wrapped.py
+      - name: Build the story from made-up history
+        run: |
+          "$PY" tests/demo.py demo-home
+          "$PY" -I skills/wrapped/render.py year --home demo-home --out out --no-open
+          test -s out/wrapped.html
+          test -s out/share-card.png
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: demo-${{ matrix.os }}
+          path: out
+          retention-days: 7
